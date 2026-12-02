@@ -1,27 +1,19 @@
 class Solution {
     public int[] twoSum(int[] nums, int target) {
+        HashSet<Integer> st = new HashSet<>();
         int n=nums.length;
 
-        int[] arr=nums.clone();
-        Arrays.sort(arr);
-
-        int i=0,j=n-1;
-        while(i<j){
-            int sum=arr[i]+arr[j];
-            if(sum>target){
-                j--;
-            }else if(sum<target){
-                i++;
-            }else{
-                int ind1=-1,ind2=-1;
-                for(int a=0;a<n;a++){
-                    if(nums[a]==arr[i] && ind1==-1){
-                        ind1=a;
-                    }else if(nums[a]==arr[j]){
-                        ind2=a;
+        for(int i=0;i<n;i++){
+            st.add(nums[i]);
+            if(st.contains(target-nums[i])){
+                int ans[]=new int[2];
+                ans[0]=i;
+                for(int j=0;j<i;j++){
+                    if(nums[j]==target-nums[i]){
+                        ans[1]=j;
+                        return ans;
                     }
                 }
-                return new int[]{ind1,ind2};
             }
         }
         return new int[]{0};

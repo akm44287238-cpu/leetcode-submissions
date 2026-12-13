@@ -1,33 +1,22 @@
-
 class Solution {
-    public boolean searchMatrix(int[][] matrix, int target) {
+    public boolean searchMatrix(int[][] mat, int target) {
+        int n=mat.length;
+        int m=mat[0].length;
 
-        int m = matrix.length;
-        int n = matrix[0].length;
-
-        int low = 0;
-        int high = m * n - 1;
-
-        while (low <= high) {
-
-            int mid = low + (high - low) / 2;
-
-            int row = mid / n;
-            int col = mid % n;
-
-            if (matrix[row][col] == target) {
+        int min=0;
+        int max=(n*m)-1;
+        while(min<=max){
+            int mid=min+(max-min)/2;
+            int row=mid/m;
+            int col=mid%m;
+            if(mat[row][col]>target){
+                max=mid-1;
+            }else if(mat[row][col]<target){
+                min=mid+1;
+            }else{
                 return true;
             }
-
-            else if (matrix[row][col] < target) {
-                low = mid + 1;
-            }
-
-            else {
-                high = mid - 1;
-            }
         }
-
         return false;
     }
 }
